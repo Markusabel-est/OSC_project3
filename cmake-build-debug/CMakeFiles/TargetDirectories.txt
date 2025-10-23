@@ -1,0 +1,3 @@
+/Users/markusabel/project3/cmake-build-debug/CMakeFiles/memory.dir
+/Users/markusabel/project3/cmake-build-debug/CMakeFiles/edit_cache.dir
+/Users/markusabel/project3/cmake-build-debug/CMakeFiles/rebuild_cache.dir

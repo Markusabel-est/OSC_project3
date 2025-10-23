@@ -1,0 +1,81 @@
+user time:                    41.872782 s
+soft page faults:             353433
+hard page faults:             3
+max memory:                   2150368 KiB
+voluntary context switches:   0
+involuntary context switches: 33797
+dummy value (ignore):         549755813888
+typical page size:            16384
+
+
+./main  41.87s user 1.42s system 97% cpu 44.315 total
+
+const int64_t SIZE =  20480ULL;
+const int64_t REPEAT = 1ULL;
+
+
+hw.cachesize: 3620552704 65536 4194304 0 0 0 0 0 0 0
+hw.cachelinesize: 128
+hw.l1icachesize: 131072
+hw.l1dcachesize: 65536
+hw.l2cachesize: 4194304
+
+
+
+
+after changing
+for (int64_t j = 1; j < SIZE - 1; j++) {
+      for (int64_t i = 1; i < SIZE - 1; i++) { // i and j are swapped
+        res[j * SIZE + i] = 0;
+
+we getuser
+time:                    16.524680 s
+soft page faults:             354065
+hard page faults:             28
+max memory:                   2395056 KiB
+voluntary context switches:   4
+involuntary context switches: 12241
+dummy value (ignore):         549755813888
+typical page size:            16384
+
+./main  16.52s user 1.13s system 95% cpu 18.501 total
+
+
+after chagning the inner loops
+
+for (long l = -1; l < 2; l++) { // swapped k and l
+          for (long k = -1; k < 2; k++) {
+            res[j * SIZE + i] += img[(j + l) * SIZE + i + k];
+          }
+
+
+user time:                    16.427380 s
+soft page faults:             330484
+hard page faults:             1
+max memory:                   3253040 KiB
+voluntary context switches:   0
+involuntary context switches: 4555
+dummy value (ignore):         549755813888
+typical page size:            16384
+./main  17.02s user 1.25s system 95% cpu 19.141 total
+
+
+
+
+after changing i and j
+for (int64_t j = 1; j < SIZE - 1; j++) {
+      for (int64_t i = 1; i < SIZE - 1; i++) {
+        dummy += res[j * SIZE + i];
+      }
+
+user time:                    16.238005 s
+soft page faults:             300073
+hard page faults:             1
+max memory:                   3052240 KiB
+voluntary context switches:   0
+involuntary context switches: 2360
+dummy value (ignore):         549755813888
+typical page size:            16384
+./main  16.34s user 0.95s system 97% cpu 17.724 total
+
+
